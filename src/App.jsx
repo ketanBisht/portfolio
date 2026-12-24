@@ -1549,7 +1549,7 @@ function Footer() {
 
 /* ─── App ────────────────────────────────────────────────────────────────── */
 export default function App() {
-  const [theme, setTheme] = useState(() => localStorage.getItem('kb-theme') || 'light');
+  const [theme, setTheme] = useState(() => localStorage.getItem('kb-theme') || 'dark');
   const [active, setActive] = useState('home');
   const [prefillType, setPrefillType] = useState('');
 
