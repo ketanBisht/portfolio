@@ -7,8 +7,9 @@ import {
   ArrowUpRight, ExternalLink, Send, Mail,
   Sun, Moon, Download, Menu, X,
   CheckCircle, Zap, Shield, Code2, Cpu, Server,
-  ChevronRight, MessageSquare, Tag,
-  Dumbbell, Award, Wallet, Layers, Link2, Trophy, Palette, Terminal, Gamepad2
+  ChevronRight, ChevronDown, MessageSquare, Tag,
+  Dumbbell, Award, Wallet, Layers, Link2, Trophy, Palette, Terminal, Gamepad2,
+  Copy, Check, GraduationCap, Users, Sparkles, Clock, Briefcase
 } from 'lucide-react';
 import './App.css';
 
@@ -180,7 +181,7 @@ const NAV_LABELS  = ['Home', 'Projects', 'Services', 'About', 'Resume', 'Contact
 const SOCIALS = [
   { label: 'GitHub',   Icon: GithubIcon,  href: 'https://github.com/ketanbisht',                      tip: 'GitHub' },
   { label: 'LinkedIn', Icon: LinkedinIcon, href: 'https://www.linkedin.com/in/ketan-bisht-4b782b25b/', tip: 'LinkedIn' },
-  { label: 'X',        Icon: XIcon,        href: 'https://x.com/thek10here',                        tip: 'X / Twitter' },
+  { label: 'X',        Icon: XIcon,        href: 'https://x.com/k10ishere',                         tip: 'X / Twitter' },
   { label: 'Email',    Icon: Mail,         href: 'mailto:ketan.work30@gmail.com',                      tip: 'Email' },
 ];
 
@@ -194,6 +195,7 @@ const PROJECTS = [
     challenge: 'Developer tooling discovery is fragmented across Twitter threads, Reddit posts, and blog articles. Build a single, opinionated resource hub that helps engineers find the right tool fast — without the noise.',
     solution: 'Built a full-stack directory with Next.js and a Supabase backend. Curated 74+ tools by hand across Deployment, UI Libraries, AI Tools, APIs, Hosting, and more. Stack Explorer presets (SaaS, AI, UI, Backend) let users zero in on their exact build context instantly.',
     tech: ['Next.js', 'React', 'Tailwind CSS', 'Supabase', 'TypeScript'],
+    metrics: ['74+ Curated Tools', '10 Categories', 'Organic Users'],
     category: 'tools',
     featured: true,
     live: 'https://devdirect.kten.space',
@@ -222,6 +224,7 @@ const PROJECTS = [
     challenge: 'Design true multi-tenancy so gym owners manage their own members in complete isolation from every other gym on the same system.',
     solution: 'Subdomain-based tenant routing in Next.js + NestJS RolesGuard/JwtAuthGuard scoped per tenant. Bulk email fires only to ACTIVE members on each announcement.',
     tech: ['Next.js 14', 'NestJS', 'PostgreSQL', 'Prisma', 'JWT', 'Nodemailer', 'Docker'],
+    metrics: ['Multi-Tenant Subdomains', 'CSV Member Import', 'Role-Based Auth'],
     category: 'saas',
     featured: true,
     github: 'https://github.com/ketanBisht/fitshit',
@@ -237,6 +240,7 @@ const PROJECTS = [
     challenge: 'Traditional certificates are trivially faked. Build a trustless, on-chain credentialing system that non-crypto users can actually interact with.',
     solution: 'Custom Anchor/Rust smart contract with PDAs + role-based on-chain governance (Admin → Issuer → User). Nonce-signing wallet auth replaces passwords entirely.',
     tech: ['Solana', 'Anchor', 'Rust', 'React', 'TypeScript', 'Node.js', 'MongoDB', 'IPFS'],
+    metrics: ['~400ms Minting', '<2s Verification', 'Solana Soulbound'],
     category: 'blockchain',
     featured: true,
     github: 'https://github.com/ketanBisht/chainCertificateSystem',
@@ -252,6 +256,7 @@ const PROJECTS = [
     challenge: 'Most UI libraries trend soft and minimal. Fill the gap for developers who want a visually distinct, high-contrast Neobrutalist design system without building one from scratch.',
     solution: 'Vite library mode with dual ESM + CJS output, class-variance-authority for variants, vite-plugin-dts for type generation, and a live Vercel doc site serving as an interactive playground.',
     tech: ['React 19', 'TypeScript', 'Tailwind CSS v4', 'Vite', 'CVA', 'clsx', 'lucide-react'],
+    metrics: ['1,200+ npm Downloads', '18+ Components', 'ESM + CJS'],
     category: 'library',
     featured: true,
     github: 'https://github.com/ketanBisht/brutalistic',
@@ -348,61 +353,147 @@ const FILTERS = [
   { label: 'CLI Tools', value: 'cli' },
 ];
 
+const PROOF_STATS = [
+  { num: '10+',   lbl: 'Shipped Products',     sub: 'Live URLs & open-source' },
+  { num: '1,200+',lbl: 'npm Downloads',        sub: '@k10_here/brutalistic' },
+  { num: 'SIH ’24',lbl: 'National Finalist',   sub: 'IIT (BHU) · Govt. of India' },
+  { num: '365d+', lbl: 'DSA Problem Streak',   sub: 'LeetCode & GFG (400d)' },
+  { num: '< 24h', lbl: 'Response Time',        sub: 'Daily async updates' },
+];
+
 const SERVICES = [
   {
     icon: Code2,
-    title: 'Full Stack Web Apps',
-    desc: 'End-to-end SaaS products, dashboards and admin panels. I own the full stack — schema to UI — and ship clean, maintainable code.',
+    title: 'Full Stack Web Apps & SaaS',
+    desc: 'End-to-end SaaS products, multi-tenant dashboards, auth, payments, and admin panels. I own the full stack — schema to UI — and ship clean, maintainable code.',
     tech: ['React', 'Next.js', 'Node.js', 'PostgreSQL', 'Stripe'],
+    timeline: '2 – 4 weeks',
+    idealFor: 'Founders & Startups',
+    inquiryType: 'Full Stack Web App / SaaS (Freelance)',
     highlight: true,
   },
   {
     icon: Palette,
-    title: 'Frontend Engineering',
-    desc: 'Complex interactive interfaces, WebGL experiences, and fluid animations. I build beautiful UIs that feel premium and responsive.',
+    title: 'Frontend & Interactive UI',
+    desc: 'High-converting landing pages, design systems, and fluid Framer Motion experiences that make your product feel premium and fast.',
     tech: ['React', 'Next.js', 'Framer Motion', 'Tailwind CSS'],
+    timeline: '5 – 10 days',
+    idealFor: 'Product Launches',
+    inquiryType: 'Frontend / Interactive UI (Freelance)',
     highlight: false,
   },
   {
     icon: Server,
-    title: 'APIs & Backend Systems',
-    desc: 'Scalable REST/GraphQL APIs, microservice architectures, database design and cloud deployment on AWS/GCP.',
-    tech: ['Node.js', 'TypeScript', 'Docker', 'AWS', 'Redis'],
+    title: 'APIs, Backend & Web3',
+    desc: 'Scalable REST APIs, database architecture, Chrome extensions, and Solana/Anchor smart contracts built with production reliability.',
+    tech: ['Node.js', 'TypeScript', 'Docker', 'MongoDB', 'Solana'],
+    timeline: '1 – 3 weeks',
+    idealFor: 'Teams & Integrations',
+    inquiryType: 'API / Backend / Web3 System (Freelance)',
     highlight: false,
   },
 ];
 
-const SKILLS_A = [
-  { name: 'React / Next.js',   pct: 90 },
-  { name: 'Node.js / Express', pct: 85 },
-  { name: 'TypeScript',        pct: 80 },
-  { name: 'Framer Motion',     pct: 75 },
-];
-const SKILLS_B = [
-  { name: 'Rust',              pct: 55 },
-  { name: 'PostgreSQL',        pct: 70 },
-  { name: 'Docker',            pct: 60 },
-  { name: 'Tailwind CSS',      pct: 82 },
+const TECH_STACK = [
+  {
+    group: 'Languages',
+    items: ['TypeScript', 'JavaScript (ES6+)', 'C++', 'Python', 'SQL', 'Rust'],
+  },
+  {
+    group: 'Frontend & Motion',
+    items: ['React 19', 'Next.js 15', 'Tailwind CSS', 'Framer Motion', 'HTML5 / CSS3', 'Vite'],
+  },
+  {
+    group: 'Backend & APIs',
+    items: ['Node.js', 'Express.js', 'NestJS', 'REST APIs', 'Socket.io', 'JWT / Auth'],
+  },
+  {
+    group: 'Databases & Cloud',
+    items: ['PostgreSQL', 'MongoDB', 'Prisma', 'Supabase', 'Docker', 'Vercel / Render'],
+  },
+  {
+    group: 'Web3 & Tooling',
+    items: ['Solana', 'Anchor', 'ethers.js', 'IPFS', 'Git / GitHub', 'Postman'],
+  },
+  {
+    group: 'Core CS',
+    items: ['Data Structures & Algorithms', 'OOP', 'DBMS', 'Operating Systems', 'Computer Networks'],
+  },
 ];
 
-const EXPERIENCE = [
+const ACHIEVEMENTS = [
   {
-    period: '2025 – Present',
-    role: 'Freelance Developer',
-    company: 'Self-directed',
-    desc: 'Building and shipping real-world projects — SaaS platforms, blockchain apps, UI libraries, and CLI tools. Actively looking for my first paying clients.',
+    badge: 'National Finalist',
+    title: 'Smart India Hackathon 2024',
+    org: 'Ministry of Education, Govt. of India · IIT (BHU), Varanasi',
+    desc: 'Selected among top national teams to build and present a production prototype at the grand finale.',
   },
   {
-    period: '2024 – 2025',
-    role: 'Advanced Web Projects',
-    company: 'Personal Projects',
-    desc: 'Built Ctrl+Play (premium web gaming hub), SkillsOnChain (credentialing system), and Batuwa (multi-chain wallet + Chrome extension).',
+    badge: '365d + 400d',
+    title: 'Consistent DSA & Problem Solving',
+    org: 'LeetCode 365-Day Badge · GeeksforGeeks 400-Day POTD Streak',
+    desc: 'Strong algorithmic foundation in C++ and problem-solving under time constraints across 24-hour hackathons.',
   },
   {
-    period: '2023 – 2024',
-    role: 'Full Stack & OSS',
-    company: 'Personal Projects',
-    desc: 'Built FitShit (multi-tenant gym SaaS), Shawty (URL shortener), UnfairWiki (multiplayer game), matchIT (color game), and published Brutalistic on npm.',
+    badge: '1,200+ Downloads',
+    title: 'Open-Source & Community Adoption',
+    org: 'npm (@k10_here/brutalistic) & DevDirect',
+    desc: 'Published reusable developer tools and UI libraries adopted organically by developers.',
+  },
+];
+
+const LEADERSHIP = [
+  {
+    period: 'Dec 2024 – Sep 2025',
+    role: 'Data Science Lead',
+    company: 'GDG On Campus, Dyal Singh College',
+    desc: 'Led technical sessions and data science initiatives for the Google Developer Groups chapter, driving hands-on student learning.',
+  },
+  {
+    period: 'Jan 2024 – Oct 2024',
+    role: 'Analytics Associate',
+    company: '180 Degrees Consulting, DSC',
+    desc: 'Conducted structured research and data-driven analysis with cross-functional teams to deliver client recommendations.',
+  },
+  {
+    period: 'Jun 2023 – Feb 2024',
+    role: 'Joint Secretary & Tech Associate',
+    company: 'ENSO (Entrepreneurship Society) & The Consulting Club',
+    desc: 'Coordinated workshops, competitions, and core technical operations for campus-wide events.',
+  },
+];
+
+const EDUCATION = [
+  {
+    period: 'Pursuing',
+    degree: 'M.Sc. Computer Science',
+    school: 'University of Delhi',
+    detail: 'Graduate studies in Computer Science & Systems',
+  },
+  {
+    period: 'Completed · 8.3 CGPA',
+    degree: 'B.Sc. (Hons.) Computer Science',
+    school: 'University of Delhi',
+    detail: 'Core CS: DSA, DBMS, OS, Computer Networks, OOP',
+  },
+];
+
+const FREELANCE_FAQ = [
+  {
+    q: 'Do I own 100% of the source code and IP?',
+    a: 'Yes, always. Everything is pushed to your GitHub repository (or transferred on handoff) with clean documentation and deployment setup.',
+  },
+  {
+    q: 'How do timelines and progress updates work?',
+    a: 'Before we start, you get a clear scope, milestones, and fixed timeline. During the build, I share daily async updates and live preview links so you never have to guess where things stand.',
+  },
+  {
+    q: 'Are you available for full-time SWE / internship roles too?',
+    a: 'Yes! Alongside freelance client work, I am open to Full-Stack / Frontend Software Engineer roles and internships where I can ship high-impact products.',
+  },
+  {
+    q: 'How do we get started?',
+    a: 'Send a quick message below with what you are building (or the role you are hiring for). I respond within 24 hours with next steps or a quick intro call link.',
   },
 ];
 
@@ -496,10 +587,7 @@ function Navbar({ active, theme, toggleTheme }) {
         </nav>
 
         <div className="nav-right">
-          <div className="nav-status">
-            <span className="nav-status-dot" />
-            Open to work
-          </div>
+          <span className="nav-loc">New Delhi, IN</span>
           <motion.button
             className="nav-hire-btn"
             onClick={() => scrollTo('contact')}
@@ -552,20 +640,26 @@ function Navbar({ active, theme, toggleTheme }) {
 function Hero() {
   const scrollToProjects = () => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
   const scrollToContact  = () => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+  const [copied, setCopied] = useState(false);
+
+  const copyEmail = () => {
+    navigator.clipboard?.writeText('ketan.work30@gmail.com');
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
 
   return (
     <section id="home" className="hero">
       <div className="hero-left">
 
-        {/* Availability badge */}
+        {/* Editorial eyebrow */}
         <motion.div
-          className="avail-badge"
-          initial={{ opacity: 0, y: -16, scale: 0.9 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ delay: 0.05, duration: 0.5, ease: [0.16,1,0.3,1] }}
+          className="hero-eyebrow"
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.05, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
         >
-          <span className="avail-dot" />
-          Looking for freelance clients
+          Full Stack Engineer · Freelance &amp; Full-Time
         </motion.div>
 
         {/* Name — letter-by-letter flip */}
@@ -589,9 +683,8 @@ function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.7, duration: 0.6 }}
         >
-          Full Stack Web Developer. I build real, shipped products —
-          SaaS platforms, interactive web apps, UI libraries, and CLI tools. Now actively looking
-          for my freelance clients.
+          Full Stack Developer &amp; M.Sc. CS student at University of Delhi. I ship production SaaS apps,
+          1,200+ download npm packages, and interactive web experiences — built for users, founders, and engineering teams.
         </motion.p>
 
         {/* Magnetic CTAs */}
@@ -605,7 +698,7 @@ function Hero() {
             See My Projects <ArrowUpRight size={16} />
           </MagneticBtn>
           <MagneticBtn className="hero-cta-secondary" onClick={scrollToContact} data-cursor="Chat">
-            Get in Touch
+            Hire / Book a Call
           </MagneticBtn>
           <a
             href="/ketan_resume.pdf"
@@ -618,6 +711,14 @@ function Hero() {
           >
             <Download size={15} /> Resume
           </a>
+          <button
+            type="button"
+            className="hero-copy-btn"
+            onClick={copyEmail}
+            title="Copy ketan.work30@gmail.com"
+          >
+            {copied ? <><Check size={14} /> Copied!</> : <><Copy size={14} /> Copy Email</>}
+          </button>
         </motion.div>
 
         {/* Perks block */}
@@ -627,13 +728,13 @@ function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.95 }}
         >
-          <div className="hero-perks-title">Why work with me?</div>
+          <div className="hero-perks-title">For Founders &amp; Engineering Teams</div>
           <div className="hero-perks-grid">
             {[
-              { icon: Zap,           text: 'Undivided attention on your project' },
-              { icon: Tag,           text: 'Competitive intro rates' },
-              { icon: CheckCircle,   text: 'Shipped products you can see live' },
-              { icon: MessageSquare, text: 'Daily updates, zero ghosting' },
+              { icon: Zap,           text: 'Idea-to-production ownership' },
+              { icon: Trophy,        text: 'Smart India Hackathon ’24 Finalist' },
+              { icon: CheckCircle,   text: '10+ live, verifiable products' },
+              { icon: MessageSquare, text: 'Daily updates & <24h replies' },
             ].map(({ icon: Icon, text }, i) => (
               <motion.div
                 key={i} className="hero-perk-item"
@@ -672,85 +773,91 @@ function Hero() {
         </motion.div>
       </div>
 
-      {/* Right — photo card */}
+      {/* Right — Clean Developer Profile Card */}
       <div className="hero-right">
         <motion.div
-          className="hero-photo-card"
-          initial={{ opacity: 0, x: 50, rotateY: -8 }}
-          animate={{ opacity: 1, x: 0, rotateY: 0 }}
-          transition={{ delay: 0.3, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          style={{ perspective: 900 }}
+          className="hero-bento-card"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.25, duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
         >
-          {/* Floating ring decoration */}
-          <motion.div
-            className="photo-ring photo-ring-1"
-            animate={{ rotate: 360 }}
-            transition={{ duration: 18, repeat: Infinity, ease: 'linear' }}
-          />
-          <motion.div
-            className="photo-ring photo-ring-2"
-            animate={{ rotate: -360 }}
-            transition={{ duration: 24, repeat: Infinity, ease: 'linear' }}
-          />
+          {/* Portrait container — clean, unobstructed */}
+          <div className="bento-photo-wrap">
+            <img src="/ketan.jpg" alt="Ketan Bisht" className="bento-photo-img" />
+          </div>
 
-          {/* Actual photo */}
-          <motion.div
-            className="photo-frame"
-            whileHover={{ scale: 1.03 }}
-            transition={{ type: 'spring', stiffness: 300, damping: 25 }}
-          >
-            <img src="/ketan.jpg" alt="Ketan Bisht" className="photo-img" />
-            {/* Name overlay */}
-            <div className="photo-name-overlay">
-              <span className="photo-name-text">Ketan Bisht</span>
-              <span className="photo-name-role">Full Stack Web Developer</span>
+          {/* Identity row */}
+          <div className="bento-identity">
+            <div>
+              <div className="bento-name">Ketan Bisht</div>
+              <div className="bento-role">Full Stack Developer · M.Sc. CS, DU</div>
             </div>
-          </motion.div>
+            <span className="bento-loc">IN · Remote</span>
+          </div>
 
-          {/* Floating role chips */}
-          <motion.div
-            className="photo-chip photo-chip-1"
-            initial={{ opacity: 0, scale: 0, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ delay: 0.9, type: 'spring', stiffness: 400, damping: 22 }}
-            whileHover={{ scale: 1.08 }}
-          >
-            <span className="chip-num" style={{ fontSize: '0.72rem' }}>Full Stack</span>
-            <span className="chip-lbl">React · Node</span>
-          </motion.div>
-          <motion.div
-            className="photo-chip photo-chip-2"
-            initial={{ opacity: 0, scale: 0, y: -20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ delay: 1.05, type: 'spring', stiffness: 400, damping: 22 }}
-            whileHover={{ scale: 1.08 }}
-          >
-            <span className="chip-num" style={{ fontSize: '0.72rem' }}>Frontend</span>
-            <span className="chip-lbl">UI/UX · Motion</span>
-          </motion.div>
-          <motion.div
-            className="photo-chip photo-chip-3"
-            initial={{ opacity: 0, scale: 0 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 1.18, type: 'spring', stiffness: 400, damping: 22 }}
-            whileHover={{ scale: 1.08 }}
-          >
-            <span className="chip-num" style={{ fontSize: '0.72rem', color: '#22c55e' }}>Available</span>
-            <span className="chip-lbl">For Hire</span>
-          </motion.div>
+          {/* Clean code snippet block (below photo, never overlapping) */}
+          <div className="bento-code-box">
+            <div className="bento-code-bar">
+              <div className="ide-dots">
+                <span className="ide-dot ide-dot-red" />
+                <span className="ide-dot ide-dot-yellow" />
+                <span className="ide-dot ide-dot-green" />
+              </div>
+              <span className="ide-filename">profile.ts</span>
+            </div>
+            <div className="bento-code-body">
+              <div className="ide-code-line">
+                <span className="ide-ln">1</span>
+                <span className="ide-kw">const</span>{' '}
+                <span className="ide-var">focus</span>{' '}
+                <span className="ide-op">=</span>{' '}
+                <span className="ide-str">["Full Stack", "Backend", "SaaS", "Web3"]</span>;
+              </div>
+              <div className="ide-code-line">
+                <span className="ide-ln">2</span>
+                <span className="ide-kw">const</span>{' '}
+                <span className="ide-var">shipped</span>{' '}
+                <span className="ide-op">=</span>{' '}
+                <span className="ide-bool">10</span>
+                <span className="ide-op">+</span>{' '}
+                <span className="ide-prop">products</span>;
+              </div>
+            </div>
+          </div>
 
-          {/* Tech stack strip */}
-          <div className="photo-stack-strip">
-            {['React','Next.js','Node.js','Tailwind','TS'].map((t, i) => (
-              <motion.span
-                key={t} className="photo-stack-chip"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1.1 + i * 0.07 }}
-              >{t}</motion.span>
+          {/* Stack strip */}
+          <div className="bento-stack">
+            {['React', 'Next.js', 'Node.js', 'PostgreSQL', 'TypeScript', 'Solana'].map(t => (
+              <span key={t} className="bento-stack-chip">{t}</span>
             ))}
           </div>
         </motion.div>
+      </div>
+    </section>
+  );
+}
+
+/* ─── Proof Strip ────────────────────────────────────────────────────────── */
+function ProofStrip() {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, margin: '-40px' });
+
+  return (
+    <section className="proof-strip" ref={ref}>
+      <div className="proof-strip-inner">
+        {PROOF_STATS.map((item, i) => (
+          <motion.div
+            key={item.lbl}
+            className="proof-item"
+            initial={{ opacity: 0, y: 16 }}
+            animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+            transition={{ duration: 0.45, delay: i * 0.06 }}
+          >
+            <div className="proof-num">{item.num}</div>
+            <div className="proof-lbl">{item.lbl}</div>
+            <div className="proof-sub">{item.sub}</div>
+          </motion.div>
+        ))}
       </div>
     </section>
   );
@@ -832,6 +939,13 @@ function Projects() {
                     </div>
                     <div className="pfcard-name">{p.name}</div>
                     <div className="pfcard-tagline">{p.tagline}</div>
+                    {p.metrics && (
+                      <div className="pfcard-metrics">
+                        {p.metrics.map(m => (
+                          <span key={m} className="pfcard-metric-pill">{m}</span>
+                        ))}
+                      </div>
+                    )}
                     <p className="pfcard-desc">{p.desc}</p>
 
                     {/* Challenge / Solution */}
@@ -849,6 +963,24 @@ function Projects() {
                     <div className="pfcard-tech">
                       {p.tech.map(t => <span key={t} className="pfcard-chip">{t}</span>)}
                     </div>
+
+                    <div className="pfcard-links-mobile">
+                      {p.github && (
+                        <a href={p.github} className="pfcard-link-btn" target="_blank" rel="noreferrer">
+                          <GithubIcon size={15} /> View Code
+                        </a>
+                      )}
+                      {p.live && (
+                        <a href={p.live} className="pfcard-link-btn pfcard-link-live" target="_blank" rel="noreferrer">
+                          <ExternalLink size={14} /> Live Demo
+                        </a>
+                      )}
+                      {p.npm && (
+                        <a href={p.npm} className="pfcard-link-btn" target="_blank" rel="noreferrer">
+                          <Layers size={14} /> npm Package
+                        </a>
+                      )}
+                    </div>
                   </div>
 
                   <div className="pfcard-right">
@@ -861,6 +993,11 @@ function Projects() {
                       {p.live && (
                         <motion.a href={p.live} className="pfcard-link-btn pfcard-link-live" target="_blank" rel="noreferrer" whileHover={{ y: -2 }}>
                           <ExternalLink size={14} /> Live Demo
+                        </motion.a>
+                      )}
+                      {p.npm && (
+                        <motion.a href={p.npm} className="pfcard-link-btn" target="_blank" rel="noreferrer" whileHover={{ y: -2 }}>
+                          <Layers size={14} /> npm Package
                         </motion.a>
                       )}
                     </div>
@@ -958,9 +1095,10 @@ function Projects() {
 }
 
 /* ─── Services ───────────────────────────────────────────────────────────── */
-function Services() {
+function Services({ onSelectService }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-80px' });
+  const [openFaq, setOpenFaq] = useState(0);
 
   return (
     <section id="services" className="section services-section" ref={ref}>
@@ -969,7 +1107,7 @@ function Services() {
         <div className="services-head-row">
           <motion.h2 className="sec-big" style={{ marginBottom: 0 }} variants={fadeUp(0.06)} initial="hidden" animate={inView ? 'show' : 'hidden'}>services.</motion.h2>
           <motion.p className="services-sub" variants={fadeUp(0.1)} initial="hidden" animate={inView ? 'show' : 'hidden'}>
-            I work across the full product lifecycle — from idea and architecture to deployment. No hand-offs, no miscommunication.
+            I work across the full product lifecycle — from architecture and UI to deployment. Clear scope, daily updates, and zero hand-off friction.
           </motion.p>
         </div>
 
@@ -983,8 +1121,14 @@ function Services() {
                 variants={fadeUp(0.08 * i)}
                 whileHover={{ y: -6, transition: { duration: 0.22 } }}
               >
-                <div className={`service-icon ${s.highlight ? 'service-icon-featured' : ''}`}>
-                  <Icon size={20} strokeWidth={1.75} />
+                <div className="service-card-top">
+                  <div className={`service-icon ${s.highlight ? 'service-icon-featured' : ''}`}>
+                    <Icon size={20} strokeWidth={1.75} />
+                  </div>
+                  <div className="service-meta-pills">
+                    <span className="service-meta-pill"><Clock size={11} /> {s.timeline}</span>
+                    <span className="service-meta-pill">{s.idealFor}</span>
+                  </div>
                 </div>
                 <div className="service-card-title">{s.title}</div>
                 <p className="service-card-desc">{s.desc}</p>
@@ -992,8 +1136,12 @@ function Services() {
                   {s.tech.map(t => <span key={t} className="service-tech-chip">{t}</span>)}
                 </div>
                 <motion.button
+                  type="button"
                   className="service-cta-btn"
-                  onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+                  onClick={() => {
+                    onSelectService?.(s.inquiryType);
+                    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }}
                   whileHover={{ x: 4 }}
                 >
                   Discuss your project <ChevronRight size={14} />
@@ -1006,10 +1154,10 @@ function Services() {
         {/* Process */}
         <motion.div className="process-strip" variants={fadeUp(0.3)} initial="hidden" animate={inView ? 'show' : 'hidden'}>
           {[
-            { step: '01', label: 'You describe the project', icon: MessageSquare },
-            { step: '02', label: 'I propose scope & timeline', icon: CheckCircle },
-            { step: '03', label: 'I build it, you review daily', icon: Zap },
-            { step: '04', label: 'Ship & iterate together', icon: Shield },
+            { step: '01', label: 'You share the goal', icon: MessageSquare },
+            { step: '02', label: 'Scope & timeline in 24h', icon: CheckCircle },
+            { step: '03', label: 'Daily builds & previews', icon: Zap },
+            { step: '04', label: 'Launch + full code handoff', icon: Shield },
           ].map((p, i) => {
             const Icon = p.icon;
             return (
@@ -1022,6 +1170,41 @@ function Services() {
             );
           })}
         </motion.div>
+
+        {/* Freelance & Hiring FAQ */}
+        <motion.div className="faq-wrap" variants={fadeUp(0.35)} initial="hidden" animate={inView ? 'show' : 'hidden'}>
+          <div className="faq-head">Common Questions</div>
+          <div className="faq-grid">
+            {FREELANCE_FAQ.map((item, i) => {
+              const isOpen = openFaq === i;
+              return (
+                <div key={i} className={`faq-item ${isOpen ? 'open' : ''}`}>
+                  <button
+                    type="button"
+                    className="faq-q"
+                    onClick={() => setOpenFaq(isOpen ? -1 : i)}
+                  >
+                    <span>{item.q}</span>
+                    <ChevronDown size={16} className={`faq-chevron ${isOpen ? 'rotated' : ''}`} />
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        className="faq-a-wrap"
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: 'auto' }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.25 }}
+                      >
+                        <p className="faq-a">{item.a}</p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
+        </motion.div>
       </div>
     </section>
   );
@@ -1031,7 +1214,7 @@ function Services() {
 function About() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-80px' });
-  const tags = ['React', 'Next.js', 'TypeScript', 'Node.js', 'PostgreSQL', 'Tailwind CSS', 'Framer Motion', 'Rust', 'Docker', 'AWS', 'Figma', 'OpenAI'];
+  const tags = ['React', 'Next.js', 'TypeScript', 'Node.js', 'PostgreSQL', 'MongoDB', 'Tailwind CSS', 'Framer Motion', 'C++ / DSA', 'Rust', 'Solana', 'Docker'];
 
   return (
     <section id="about" className="section" ref={ref}>
@@ -1041,15 +1224,15 @@ function About() {
             <motion.span className="sec-eyebrow" variants={fadeUp(0)}>Who I Am</motion.span>
             <motion.h2 className="sec-big" variants={fadeUp(0.06)}>about<br />me.</motion.h2>
             <motion.p className="about-bio" variants={fadeUp(0.1)}>
-              I'm <strong>Ketan Bisht</strong>, a self-taught Full Stack Web Developer based in India.
-              I learned by building real things — SaaS apps, interactive web apps, npm packages, and multiplayer games.
+              I'm <strong>Ketan Bisht</strong>, a Full Stack Developer and M.Sc. Computer Science student at the <strong>University of Delhi</strong> (B.Sc. Hons CS, 8.3 CGPA).
+              I learned by shipping real products — multi-tenant SaaS, npm UI libraries, Chrome extensions, and Solana dApps.
             </motion.p>
             <motion.p className="about-bio" variants={fadeUp(0.14)}>
-              Every project I take on gets my full focus — I build like your reputation
-              is on the line too, because it is.
+              Whether I'm joining an engineering team or partnering with a founder on a freelance build,
+              I pair strong <strong>Data Structures &amp; Algorithms</strong> fundamentals (365-day LeetCode badge, SIH ’24 Finalist) with an obsession for clean UI and reliable shipping.
             </motion.p>
             <motion.p className="about-bio" variants={fadeUp(0.18)} style={{ marginBottom: '1.75rem' }}>
-              I care about clean code, honest communication, and shipping things that actually work and look great.
+              I care about maintainable architecture, honest timelines, and software that feels effortless to use.
             </motion.p>
             <motion.div variants={fadeUp(0.2)}>
               {tags.map(t => <span key={t} className="about-tag">{t}</span>)}
@@ -1059,16 +1242,17 @@ function About() {
           <div>
             <motion.div className="about-stats" variants={stagger}>
               <motion.div className="about-stat-block" variants={fadeUp(0.08)}>
-                <div className="asb-main-num" style={{ fontSize: '1.5rem', letterSpacing: '-0.02em' }}>Shipped</div>
+                <div className="asb-main-num" style={{ fontSize: '1.5rem', letterSpacing: '-0.02em' }}>SIH ’24</div>
                 <div className="asb-main-info">
-                  <span className="asb-main-lbl">& Deployed</span>
-                  <span className="asb-main-desc">Production apps — live URLs, real code on GitHub</span>
+                  <span className="asb-main-lbl">National Finalist · IIT (BHU)</span>
+                  <span className="asb-main-desc">Smart India Hackathon — Ministry of Education, Govt. of India</span>
                 </div>
               </motion.div>
               {[
-                { n: 'Multi',  lbl: 'Chain · Sol + ETH' },
-                { n: 'E2E',    lbl: 'Full Stack' },
-                { n: '100%',   lbl: 'Focus' },
+                { n: '1,200+', lbl: 'npm Downloads' },
+                { n: '8.3',    lbl: 'DU CS CGPA' },
+                { n: '365d',   lbl: 'LeetCode Streak' },
+                { n: '400d',   lbl: 'GFG POTD Streak' },
               ].map((s, i) => (
                 <motion.div key={i} className="about-stat-block" variants={fadeUp(0.12 + i * 0.06)}>
                   <span className="asb-num">{s.n}</span>
@@ -1083,7 +1267,7 @@ function About() {
   );
 }
 
-/* ─── Skills ─────────────────────────────────────────────────────────────── */
+/* ─── Skills & Credentials ───────────────────────────────────────────────── */
 function Skills() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-80px' });
@@ -1091,55 +1275,89 @@ function Skills() {
   return (
     <section id="skills" className="section skills-section" ref={ref}>
       <div className="section-inner">
-        <motion.span className="sec-eyebrow" variants={fadeUp(0)} initial="hidden" animate={inView ? 'show' : 'hidden'}>Expertise</motion.span>
-        <div style={{ display:'flex', alignItems:'flex-end', justifyContent:'space-between', flexWrap:'wrap', gap:'1rem', marginBottom:'0.5rem' }}>
-          <motion.h2 className="sec-big" style={{ marginBottom:0 }} variants={fadeUp(0.06)} initial="hidden" animate={inView ? 'show' : 'hidden'}>skills &<br />resume.</motion.h2>
+        <motion.span className="sec-eyebrow" variants={fadeUp(0)} initial="hidden" animate={inView ? 'show' : 'hidden'}>Credentials &amp; Stack</motion.span>
+        <div style={{ display:'flex', alignItems:'flex-end', justifyContent:'space-between', flexWrap:'wrap', gap:'1rem', marginBottom:'2rem' }}>
+          <motion.h2 className="sec-big" style={{ marginBottom:0 }} variants={fadeUp(0.06)} initial="hidden" animate={inView ? 'show' : 'hidden'}>skills &amp;<br />resume.</motion.h2>
           <motion.a
             href="/ketan_resume.pdf"
             download="Ketan_Bisht_Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="download-cv-btn"
+            style={{ marginBottom: 0 }}
             variants={fadeUp(0.08)}
             initial="hidden"
             animate={inView ? 'show' : 'hidden'}
             whileHover={{ y: -2 }}
           >
             <Download size={14} />
-            Download CV
+            Download CV (PDF)
           </motion.a>
         </div>
 
-        <div className="skills-cols">
-          <motion.div variants={stagger} initial="hidden" animate={inView ? 'show' : 'hidden'}>
-            <div className="skills-col-head">Technical Skills</div>
-            {[...SKILLS_A, ...SKILLS_B].map((s, i) => (
-              <motion.div key={i} className="skill-row" variants={fadeUp(0.06 * i)}>
-                <div className="skill-top">
-                  <span className="skill-name-txt">{s.name}</span>
-                  <span className="skill-pct-txt">{s.pct}%</span>
-                </div>
-                <div className="skill-track">
-                  <motion.div
-                    className="skill-fill"
-                    initial={{ width: 0 }}
-                    animate={inView ? { width: `${s.pct}%` } : { width: 0 }}
-                    transition={{ duration: 1.1, ease: 'easeOut', delay: 0.2 + i * 0.06 }}
-                  />
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
+        {/* Categorized Tech Stack — Recruiter-friendly (no arbitrary % bars) */}
+        <motion.div className="stack-grid" variants={stagger} initial="hidden" animate={inView ? 'show' : 'hidden'}>
+          {TECH_STACK.map((cat, i) => (
+            <motion.div key={cat.group} className="stack-card" variants={fadeUp(0.05 * i)}>
+              <div className="stack-card-head">{cat.group}</div>
+              <div className="stack-chips">
+                {cat.items.map(item => (
+                  <span key={item} className="stack-chip">{item}</span>
+                ))}
+              </div>
+            </motion.div>
+          ))}
+        </motion.div>
 
+        {/* Achievements */}
+        <motion.div className="ach-section" variants={fadeUp(0.15)} initial="hidden" animate={inView ? 'show' : 'hidden'}>
+          <div className="skills-col-head" style={{ marginBottom: '1.25rem' }}>
+            <Sparkles size={13} style={{ display: 'inline', marginRight: '0.4rem', verticalAlign: '-2px' }} />
+            Achievements &amp; Highlights
+          </div>
+          <div className="ach-grid">
+            {ACHIEVEMENTS.map((a, i) => (
+              <div key={i} className="ach-card">
+                <span className="ach-badge">{a.badge}</span>
+                <div className="ach-title">{a.title}</div>
+                <div className="ach-org">{a.org}</div>
+                <p className="ach-desc">{a.desc}</p>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+
+        {/* Leadership + Education */}
+        <div className="skills-cols" style={{ marginTop: '3.5rem' }}>
           <motion.div variants={fadeUp(0.12)} initial="hidden" animate={inView ? 'show' : 'hidden'}>
-            <div className="skills-col-head">Experience</div>
+            <div className="skills-col-head">
+              <Users size={13} style={{ display: 'inline', marginRight: '0.4rem', verticalAlign: '-2px' }} />
+              Leadership &amp; Campus Involvement
+            </div>
             <div className="exp-list">
-              {EXPERIENCE.map((e, i) => (
-                <motion.div key={i} className="exp-item" variants={fadeUp(0.1 * i)}>
+              {LEADERSHIP.map((e, i) => (
+                <motion.div key={i} className="exp-item" variants={fadeUp(0.08 * i)}>
                   <div className="exp-period">{e.period}</div>
                   <div className="exp-role">{e.role}</div>
                   <div className="exp-company">{e.company}</div>
                   <div className="exp-desc">{e.desc}</div>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+
+          <motion.div variants={fadeUp(0.16)} initial="hidden" animate={inView ? 'show' : 'hidden'}>
+            <div className="skills-col-head">
+              <GraduationCap size={13} style={{ display: 'inline', marginRight: '0.4rem', verticalAlign: '-2px' }} />
+              Education
+            </div>
+            <div className="exp-list">
+              {EDUCATION.map((ed, i) => (
+                <motion.div key={i} className="exp-item" variants={fadeUp(0.08 * i)}>
+                  <div className="exp-period">{ed.period}</div>
+                  <div className="exp-role">{ed.degree}</div>
+                  <div className="exp-company">{ed.school}</div>
+                  <div className="exp-desc">{ed.detail}</div>
                 </motion.div>
               ))}
             </div>
@@ -1151,9 +1369,15 @@ function Skills() {
 }
 
 /* ─── Contact ────────────────────────────────────────────────────────────── */
-function ContactForm({ inView }) {
+function ContactForm({ inView, prefillType }) {
   const [form, setForm] = useState({ name: '', email: '', type: '', budget: '', message: '' });
   const [sent, setSent] = useState(false);
+
+  useEffect(() => {
+    if (prefillType) {
+      setForm(f => ({ ...f, type: prefillType }));
+    }
+  }, [prefillType]);
 
   const set = field => e => setForm(f => ({ ...f, [field]: e.target.value }));
 
@@ -1199,20 +1423,21 @@ Sent via portfolio contact form`
         </div>
       </div>
       <div className="c-group">
-        <label className="c-label">Project Type</label>
+        <label className="c-label">Inquiry Type</label>
         <select className="c-input c-select" value={form.type} onChange={set('type')}>
-          <option value="">What do you need built?</option>
-          <option>Full Stack Web App / SaaS</option>
-          <option>Interactive Web Experience</option>
-          <option>API / Backend System</option>
-          <option>Frontend / UI only</option>
+          <option value="">What are you reaching out about?</option>
+          <option>Full Stack Web App / SaaS (Freelance)</option>
+          <option>Frontend / Interactive UI (Freelance)</option>
+          <option>API / Backend / Web3 System (Freelance)</option>
+          <option>Full-Time / Internship Role (Recruiter)</option>
           <option>Something else</option>
         </select>
       </div>
       <div className="c-group">
-        <label className="c-label">Budget Range</label>
+        <label className="c-label">Budget Range / Compensation</label>
         <select className="c-input c-select" value={form.budget} onChange={set('budget')}>
-          <option value="">Expected Budget Range</option>
+          <option value="">Expected Budget or Role Type</option>
+          <option>Full-Time / Internship Role</option>
           <option>Under $150</option>
           <option>$150 – $300</option>
           <option>$300 – $600</option>
@@ -1240,7 +1465,7 @@ Sent via portfolio contact form`
   );
 }
 
-function Contact() {
+function Contact({ prefillType }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-80px' });
 
@@ -1253,22 +1478,25 @@ function Contact() {
         <div className="contact-grid">
           <motion.div variants={fadeUp(0.1)} initial="hidden" animate={inView ? 'show' : 'hidden'}>
             <p className="contact-desc">
-              I'm actively looking for my freelance projects. If you have something you want built — a web app, an API,
-              an interactive web application — let's talk. I'll give it everything I've got.
+              Looking to hire a Full Stack Engineer or ship a freelance product? Whether it's a full-time role,
+              an MVP, or an interactive web app — let's talk. I reply within 24 hours.
             </p>
 
-            {/* First-client callout */}
+            {/* Dual-audience callout */}
             <div className="first-client-box">
-              <div className="fcb-title">Special intro offer</div>
+              <div className="fcb-title">
+                <Briefcase size={14} style={{ display: 'inline', marginRight: '0.4rem', verticalAlign: '-2px', color: 'var(--amber)' }} />
+                Freelance &amp; Hiring Availability
+              </div>
               <p className="fcb-desc">
-                To build my portfolio of real client work, I'm offering my first 3 clients discounted rates
-                in exchange for an honest review and testimonial once the work is done.
+                For <strong>freelance clients</strong>: I'm currently taking 1 more intro-rate project in exchange for a detailed testimonial.
+                For <strong>recruiters</strong>: open to Full-Stack / Frontend SWE roles &amp; internships — resume available above.
               </p>
               <div className="fcb-spots">
                 <span className="spot taken" />
                 <span className="spot taken" />
                 <span className="spot open" />
-                <span className="fcb-spots-txt">1 spot remaining</span>
+                <span className="fcb-spots-txt">1 intro freelance slot remaining · Open to SWE roles</span>
               </div>
             </div>
 
@@ -1276,7 +1504,7 @@ function Contact() {
               {[
                 { Icon: GithubIcon,   label: 'GitHub',    handle: '@ketanbisht',           href: 'https://github.com/ketanbisht' },
                 { Icon: LinkedinIcon, label: 'LinkedIn',  handle: 'Ketan Bisht',           href: 'https://www.linkedin.com/in/ketan-bisht-4b782b25b/' },
-                { Icon: XIcon,        label: 'X',         handle: '@thek10here',        href: 'https://x.com/thek10here' },
+                { Icon: XIcon,        label: 'X',         handle: '@k10ishere',           href: 'https://x.com/k10ishere' },
                 { Icon: Mail,         label: 'Email',     handle: 'ketan.work30@gmail.com', href: 'mailto:ketan.work30@gmail.com' },
               ].map(({ Icon, label, handle, href }, i) => (
                 <motion.a key={i} href={href} className="csoc-item" target="_blank" rel="noreferrer" whileHover={{ x: 5 }}>
@@ -1290,7 +1518,7 @@ function Contact() {
               ))}
             </div>
           </motion.div>
-          <ContactForm inView={inView} />
+          <ContactForm inView={inView} prefillType={prefillType} />
         </div>
       </div>
     </section>
@@ -1305,10 +1533,7 @@ function Footer() {
     <footer className="footer">
       <div className="footer-left">
         <span className="footer-brand">Ketan Bisht</span>
-        <span className="footer-avail">
-          <span className="footer-avail-dot" />
-          Open to clients
-        </span>
+        <span className="footer-loc">New Delhi, IN · ketan.work30@gmail.com</span>
       </div>
       <div className="footer-links">
         {['projects','services','contact'].map(s => (
@@ -1326,6 +1551,7 @@ function Footer() {
 export default function App() {
   const [theme, setTheme] = useState(() => localStorage.getItem('kb-theme') || 'light');
   const [active, setActive] = useState('home');
+  const [prefillType, setPrefillType] = useState('');
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -1347,11 +1573,12 @@ export default function App() {
       <Cursor />
       <Navbar active={active} theme={theme} toggleTheme={() => setTheme(t => t === 'light' ? 'dark' : 'light')} />
       <Hero />
+      <ProofStrip />
       <Projects />
-      <Services />
+      <Services onSelectService={setPrefillType} />
       <About />
       <Skills />
-      <Contact />
+      <Contact prefillType={prefillType} />
       <Footer />
     </>
   );
